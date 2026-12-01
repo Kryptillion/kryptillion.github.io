@@ -1168,14 +1168,19 @@ function setMoving(on){
 /* Fold the flaps shut over the white page, then tape across the tear and the crack in the line */
 function tapeUp(t){
   if(!t.isConnected||t.dataset.taped) return; t.dataset.taped="1";
+  /* each back flap is set to its starting pose first, so nothing flashes while it waits its turn */
   const o={fill:"forwards"};
-  t.querySelectorAll(".bf").forEach((e,k)=>{const a=+e.dataset.a; e.getAnimations().forEach(x=>x.cancel()); e.animate([{transform:FOLD(a,1)},{transform:FOLD(a,0)}],{duration:110,delay:k*25,easing:"cubic-bezier(.5,0,1,1)",...o});});
-  t.querySelectorAll(".ff").forEach((e,k)=>{const a=+e.dataset.a; e.getAnimations().forEach(x=>x.cancel()); e.style.display=""; e.animate([{transform:FOLD(a,0)},{transform:FOLD(a,1)}],{duration:130,delay:100+k*25,easing:"cubic-bezier(.2,.8,.3,1)",...o});});
-  setTimeout(()=>t.classList.remove("open"),230);
-  t.querySelector(".seam").animate([{opacity:0},{opacity:1}],{duration:90,delay:210,...o});
+  t.querySelectorAll(".bf").forEach((e,k)=>{const a=+e.dataset.a; e.getAnimations().forEach(x=>x.cancel()); e.style.transform=FOLD(a,1); e.animate([{transform:FOLD(a,1)},{transform:FOLD(a,0)}],{duration:120,delay:k*30,easing:"cubic-bezier(.5,0,1,1)",...o});});
+  /* the torn flaps, carrying the panel's own picture, swing back down over the white page and settle */
+  /* While it waits its turn a flap sits in place almost invisible (opacity .01), so the phone draws it once at full size instead of redrawing it as it grows */
+  const closing=[...t.querySelectorAll(".ff")].map((e,k)=>{const a=+e.dataset.a; e.getAnimations().forEach(x=>x.cancel()); e.style.transform=FOLD(a,1); e.style.opacity=".01"; e.style.display="";
+    return e.animate([{transform:FOLD(a,0),opacity:1},{transform:FOLD(a,1),opacity:1}],{duration:180,delay:95+k*35,easing:"cubic-bezier(.25,.75,.35,1)",...o}).finished.then(()=>{e.style.opacity="";});});
+  /* the white page underneath only goes once both flaps are fully down */
+  Promise.all(closing).then(()=>{ t.classList.remove("open"); t.querySelectorAll(".bf").forEach(e=>e.style.display="none"); },()=>{});
+  t.querySelector(".seam").animate([{opacity:0},{opacity:1}],{duration:90,delay:300,...o});
   t.querySelectorAll(".tp").forEach((f,k)=>{
-    f.animate([{transform:"scale(0,1)"},{transform:"scale(1.04,1.2)",offset:.72},{transform:"scale(1,1)"}],{duration:170,delay:240+k*75,easing:"cubic-bezier(.2,.8,.3,1)",...o});
-    setTimeout(()=>SND.tape(k),240+k*75);
+    f.animate([{transform:"scale(0,1)"},{transform:"scale(1.04,1.2)",offset:.72},{transform:"scale(1,1)"}],{duration:170,delay:320+k*75,easing:"cubic-bezier(.2,.8,.3,1)",...o});
+    setTimeout(()=>SND.tape(k),320+k*75);
   });
 }
 /* comic impact: a jagged inked starburst that cracks apart into flying splinters, drawn as three quick stepped frames */
