@@ -148,10 +148,7 @@ button{cursor:pointer}
 @keyframes rainfall{from{transform:translateY(0)}to{transform:translateY(140px)}}
 .flash{inset:0;background:#eafcff;opacity:0;mix-blend-mode:screen;animation:flash 7.5s linear infinite}
 @keyframes flash{0%,88%{opacity:0}89%{opacity:.42}90%{opacity:.06}91.5%{opacity:.3}94%,100%{opacity:0}}
-.river{overflow:hidden;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%);mix-blend-mode:screen;opacity:.6}
-.river i{position:absolute;left:-60px;top:0;right:-60px;bottom:0;animation:shimmer 2.4s linear infinite;
-  background:repeating-linear-gradient(180deg,transparent 0 8px,rgba(255,226,120,.75) 8px 10px);
-  -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 22px,transparent 22px 50px);mask-image:repeating-linear-gradient(90deg,#000 0 22px,transparent 22px 50px)}
+.ov .rv{opacity:0;animation:rvA .96s steps(1) infinite}.ov .rv2{animation-name:rvB}@keyframes rvA{0%{opacity:0}33.3%{opacity:1}66.6%{opacity:0}}@keyframes rvB{0%{opacity:0}66.6%{opacity:1}}
 @keyframes shimmer{from{transform:translateX(0)}to{transform:translateX(50px)}}
 .zep{animation:zep 20s ease-in-out infinite alternate}
 @keyframes zep{from{transform:translate(0,0)}to{transform:translate(-38%,10%)}}
@@ -1022,7 +1019,7 @@ const PANELS={
     +`<div class="rain"><i></i></div><i class="flash"></i>`},
   b:{img:"p-b",ar:1.7504,ov:()=>
     sparkles(37,16,10,32,"#ffe9a8",.6)+glow(50,62,44,"255,220,90",4.5,.35)
-    +`<div class="river" style="left:37.5%;top:79%;width:26%;height:21%"><i></i></div>`},
+    +`<img class="rv rv1" src="${ART}river1.webp" alt="" style="left:37.695%;top:77.949%;width:26.563%"><img class="rv rv2" src="${ART}river2.webp" alt="" style="left:37.695%;top:77.949%;width:26.563%">`},
   c:{img:"p-c",ar:1.7886,ov:()=>
     `<div class="lane lr" style="top:25%;animation-duration:24s;animation-delay:-5s"><div class="drift" style="width:6.5%">${PLANE.replace('<svg ','<svg style="transform:scaleX(-1)" ')}</div></div>`},
   d:{img:"p-d",ar:1.8534,ov:()=>
