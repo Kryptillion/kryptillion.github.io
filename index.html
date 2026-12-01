@@ -129,7 +129,7 @@ button{cursor:pointer}
 .lane.rl{animation:laneRL 40s linear infinite}
 @keyframes laneLR{from{transform:translateX(-20%)}to{transform:translateX(106%)}}
 @keyframes laneRL{from{transform:translateX(106%)}to{transform:translateX(-20%)}}
-.ov .drift{animation:floaty 4.5s ease-in-out infinite alternate}
+.ov .drift{animation:floaty 4.5s ease-in-out infinite alternate}.ov .jet .trail{position:absolute;left:0;top:0;width:76%;height:100%}
 @keyframes floaty{from{transform:translateY(-12%)}to{transform:translateY(12%)}}
 .ov .flap{transform-box:fill-box;transform-origin:center;animation:wing .5s ease-in-out infinite alternate}
 .ov .prop{transform-box:fill-box;transform-origin:center;animation:prop .08s linear infinite alternate}
@@ -997,11 +997,6 @@ const ART="art/";
 const BIRDS=(n,stroke,sw=3)=>{let b="";for(let i=0;i<n;i++){const x=12+i*24+(i%2)*6, y=14+(i%3)*9-(i%2)*6;
   b+=`<path class="flap" style="animation-delay:-${(i*0.17).toFixed(2)}s" d="M${x-10} ${y} Q${x-5} ${y-7} ${x} ${y} Q${x+5} ${y-7} ${x+10} ${y}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>`;}
   return `<svg viewBox="0 0 ${n*24+20} 40" aria-hidden="true">${b}</svg>`;};
-const PLANE=`<svg viewBox="-74 -40 146 80" aria-hidden="true"><g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round">
-  <path d="M-4 -4 L-26 -34 L-12 -34 L16 -4 Z M-4 6 L-20 30 L-8 30 L14 6 Z" fill="#e8c547"/>
-  <path d="M-60 0 Q-20 -14 40 -6 L58 -18 L64 -16 L56 0 L64 6 L40 6 Q-20 12 -60 0 Z" fill="#d9574f"/>
-  <circle cx="-40" cy="-2" r="4" fill="#f1e3b5" stroke-width="2.5"/></g>
-  <ellipse class="prop" cx="-63" cy="0" rx="3" ry="17" fill="${INK}"/></svg>`;
 function sparkles(seed,n,y0,y1,color,size=.7){const r=mulberry(seed);let h="";
   for(let i=0;i<n;i++) h+=`<i class="spark" style="left:${(r()*97).toFixed(1)}%;top:${(y0+r()*(y1-y0)).toFixed(1)}%;width:${(size*(.6+r()*.8)).toFixed(2)}%;color:${color};animation-duration:${(2+r()*3.5).toFixed(1)}s;animation-delay:-${(r()*5).toFixed(1)}s"></i>`;
   return h;}
@@ -1021,7 +1016,7 @@ const PANELS={
     sparkles(37,16,10,32,"#ffe9a8",.6)+glow(50,62,44,"255,220,90",4.5,.35)
     +`<img class="rv rv1" src="${ART}river1.webp" alt="" style="left:37.695%;top:77.949%;width:26.563%"><img class="rv rv2" src="${ART}river2.webp" alt="" style="left:37.695%;top:77.949%;width:26.563%">`},
   c:{img:"p-c",ar:1.7886,ov:()=>
-    `<div class="lane lr" style="top:25%;animation-duration:24s;animation-delay:-5s"><div class="drift" style="width:6.5%">${PLANE.replace('<svg ','<svg style="transform:scaleX(-1)" ')}</div></div>`},
+    `<div class="lane lr" style="top:21%;animation-duration:36s;animation-delay:-9s"><div class="drift jet" style="width:15%"><svg class="trail" viewBox="0 0 81 10" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ctr" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient></defs><polygon points="0,5.3 81,4.7 81,5.6" fill="url(#ctr)"/><polygon points="12,7.1 80,6.4 80,7.2" fill="url(#ctr)"/></svg><img src="${ART}plane-c.webp" alt="" style="width:25%;margin-left:75%"></div></div>`},
   d:{img:"p-d",ar:1.8534,ov:()=>
     `<img class="zep" src="${ART}zep1.webp" alt="" style="left:58.4%;top:18.5%;width:12.4%;animation-duration:17s">`
     +`<img class="zep" src="${ART}zep2.webp" alt="" style="left:75.2%;top:26%;width:13.8%;animation-duration:23s;animation-delay:-9s">`
