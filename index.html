@@ -467,9 +467,22 @@ button{cursor:pointer}
 .pn .q{display:block;font-size:14px;line-height:1.25;font-weight:500;color:var(--ink-2);margin:0 0 3px}
 .pn .a{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,27px);line-height:1.02;overflow-wrap:anywhere}
 .pn .tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--muted)}
-.pn .tr b{font-family:var(--display);font-style:italic;font-weight:900;font-size:20px;line-height:1;color:var(--ink)}
+/* Points are lettered like a comic sound effect: a bright fill, an ink outline and an ink drop shadow, so even pale colors
+   stand off the white page. Colors climb the same ladder as the share squares: white, green, blue, purple, orange, rainbow. */
+.pn .tr b{
+  font-family:var(--display);font-style:italic;font-weight:900;font-size:25px;line-height:1;letter-spacing:.01em;padding-right:2px;
+  color:var(--pt,#fff);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;filter:drop-shadow(2px 2px 0 var(--ink))
+}
+.pn .tr span{color:var(--ptn,var(--muted))}
+.k-a{--pt:#f4f5fa}
+.k-t{--pt:#3ddc84;--ptn:#11804a}
+.k-b{--pt:#4c95ff;--ptn:#1f5ccc}
+.k-c{--pt:#b866ff;--ptn:#7a2cc8}
+.k-d{--pt:#ff8a1c;--ptn:#bd5200}
+.pn .tr.k-g b{background:linear-gradient(115deg,#ffd400,#ff7ac6,#7fe0ff,#b9ff9e,#ffd400);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 3.5s linear infinite}
 .pn .tr .foil{color:var(--ink);border:1.5px solid var(--ink);padding:0 5px}
-.pn.miss .a,.pn.miss .tr b{color:var(--muted)}
+.pn.miss .a{color:var(--muted)}
+.pn .tr.k-x b{color:var(--muted);-webkit-text-stroke:0;filter:none}
 .pn.miss .pic img{filter:grayscale(.6) brightness(.8)}
 @media (min-width:700px){
   .pg{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
@@ -1563,7 +1576,7 @@ function showResults(idx,set,results,archive,turn){
   const panels=set.map((P,k)=>{ const r=results[k]||{tier:"x",pts:0}, T=tierOf(r.tier), miss=r.tier==="x", key=miss?"x":r.tier, n=seen[key]=(seen[key]||0)+1;
     return `<figure class="pn${miss?" miss":""}" aria-label="Prompt ${k+1}"><div class="pic"><img src="${ART}${PIC[key][0]}.webp" alt="" decoding="async" style="${picStyle(key,n-1)}"><span class="no">${k+1}</span></div>
       <figcaption><span class="q">${esc(shortPrompt(P.prompt))}</span><span class="a">${esc(r.display||"No answer")}</span>
-      <span class="tr"><b>+${T.pts}</b><span${r.tier==="g"?' class="foil"':""}>${T.name}</span></span></figcaption></figure>`; }).join("");
+      <span class="tr k-${r.tier}"><b>+${T.pts}</b><span${r.tier==="g"?' class="foil"':""}>${T.name}</span></span></figcaption></figure>`; }).join("");
   screen.innerHTML=`<div class="card ish${turn?"":" in"}">
     <div class="ish-top">
       <div class="burst" role="img" aria-label="${score} of 700">${BURST}<b>${score}</b><span>of 700</span></div>
