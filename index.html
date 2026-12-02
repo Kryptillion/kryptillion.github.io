@@ -88,6 +88,22 @@ button{cursor:pointer}
 .pb.e-g{background:linear-gradient(115deg,#ffd400,#ff7ac6,#7fe0ff,#b9ff9e,#ffd400);background-size:300% 300%;animation:foil 3.5s linear infinite}
 .pb.pop{animation:pbpop .5s cubic-bezier(.2,1.6,.4,1)}
 .pb.e-g.pop{animation:pbpop .5s cubic-bezier(.2,1.6,.4,1),foil 3.5s linear infinite}
+/* Finished boxes (and the help table swatches) wear the end screen's tier colors, printed like a comic:
+   a flat color with halftone dots that thicken toward the bottom corner, the way old printers shaded a panel. */
+:is(.pb.done,.sw-pn):is(.e-a,.e-t,.e-b,.e-c,.e-d,.e-g){position:relative;isolation:isolate;overflow:hidden;background:var(--pt)}
+:is(.pb.done,.sw-pn):is(.e-a,.e-t,.e-b,.e-c,.e-d,.e-g)::before{
+  content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,var(--pd) 1.25px,transparent 1.75px) 0 0/5px 5px,radial-gradient(circle,var(--pd) 1.25px,transparent 1.75px) 2.5px 2.5px/5px 5px;
+  -webkit-mask-image:linear-gradient(140deg,transparent 18%,rgba(0,0,0,.55) 50%,#000 88%);mask-image:linear-gradient(140deg,transparent 18%,rgba(0,0,0,.55) 50%,#000 88%)
+}
+:is(.pb,.sw-pn).e-a{--pt:#f4f5fa;--pd:#a9afc5}
+:is(.pb,.sw-pn).e-t{--pt:#3ddc84;--pd:#0f8a4b}
+:is(.pb,.sw-pn).e-b{--pt:#4c95ff;--pd:#1a4fb8}
+:is(.pb,.sw-pn).e-c{--pt:#b866ff;--pd:#6d22b8}
+:is(.pb,.sw-pn).e-d{--pt:#ff8a1c;--pd:#b44a00}
+:is(.pb,.sw-pn).e-g{--pt:linear-gradient(115deg,#ffd400,#ff7ac6,#7fe0ff,#b9ff9e,#ffd400);--pd:rgba(255,255,255,.9)}
+:is(.pb.done,.sw-pn).e-g{background-size:300% 300%;animation:foil 3.5s linear infinite}
+.pb.done.e-g.pop{animation:pbpop .5s cubic-bezier(.2,1.6,.4,1),foil 3.5s linear infinite}
 @keyframes pbpop{0%{transform:scale(.6)}100%{transform:scale(1)}}
 .pscore{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto;min-width:64px;line-height:1}
 .pscore span{font-size:12px;font-weight:600;color:var(--muted)}
