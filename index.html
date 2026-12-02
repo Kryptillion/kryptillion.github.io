@@ -322,7 +322,7 @@ button{cursor:pointer}
 /* iPhones (Safari's engine) can draw a rip under the panels while the camera moves unless it has its own layer.
    A permanent layer keeps it on top of the panels the whole time. */
 .tear{z-index:4;transition:opacity .45s}
-.tear>svg,.tear .ff{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.tear .rv{position:absolute;left:-70px;right:-70px;top:-40px;bottom:-60px;overflow:hidden}.tear .rvi{position:absolute;left:70px;right:70px;top:40px;bottom:60px}.tear .rvi>svg,.tear .ff{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .tear .ff{overflow:hidden}
 .tear .ff img{position:absolute;max-width:none;display:block;user-select:none;-webkit-user-drag:none}
 .tear .ff .bd{position:absolute;left:0;right:0;height:4px;background:var(--ink)}
@@ -1129,7 +1129,7 @@ function addTear(g,i,hidden){
   const tapes=tape(cx,(ub+yb)/2,(yb-ub)+hs*2.2,hs,90+(r()-.5)*12)+tape(cx+(T[0]-cx)*.35,yb+Dd*.35,Wt*.7,hs,(r()-.5)*16)+tape(cx+(T[0]-cx)*.72,yb+Dd*.72,Wt*.5,hs,(r()-.5)*18);
   const t=document.createElement("div"); t.className="tear"; t.dataset.y=gT;
   Object.assign(t.style,{left:X0+"px",top:Y0+"px",width:W+"px",height:H+"px"});
-  t.innerHTML=`<svg class="pg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>
+  t.innerHTML=`<div class="rv"><div class="rvi"><svg class="pg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>
       <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8d4c8"/><stop offset=".35" stop-color="#fbfaf6"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
       <g class="crack"><polygon points="${fs(notch)}" fill="#fdfcf7"/><polyline points="${fs(notch)}" fill="none" stroke="${INK}" stroke-width="1.2" opacity=".7"/></g>
       <clipPath id="${id}v"><polygon points="${fs([A,B,T])}"/></clipPath>
@@ -1138,7 +1138,8 @@ function addTear(g,i,hidden){
       <path class="page" clip-path="url(#${id}v)" d="M${A[0].toFixed(1)} ${A[1].toFixed(1)} L${T[0].toFixed(1)} ${T[1].toFixed(1)} L${B[0].toFixed(1)} ${B[1].toFixed(1)}" fill="none" stroke="#05060f" stroke-width="6" stroke-opacity=".12"/>
       <path class="page" d="M${A[0].toFixed(1)} ${A[1].toFixed(1)} L${T[0].toFixed(1)} ${T[1].toFixed(1)} L${B[0].toFixed(1)} ${B[1].toFixed(1)}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></svg>
     ${front(leftF,angL,"L")}${front(rightF,angR,"R")}${back(backL,angL,"L")}${back(backR,angR,"R")}
-    <svg class="sm" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="seam" style="opacity:0" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M${A[0].toFixed(1)} ${A[1].toFixed(1)} L${T[0].toFixed(1)} ${T[1].toFixed(1)} L${B[0].toFixed(1)} ${B[1].toFixed(1)}" stroke="#fffdf4" stroke-width="1.4" stroke-opacity=".45"/><path d="${seamD}" stroke="#fffdf4" stroke-width="2.6" transform="translate(1.2 0)"/><path d="${seamD}" stroke="${INK}" stroke-width="1.5"/></g><g class="tapes">${tapes}</g></svg>`;
+    <svg class="sm" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="seam" style="opacity:0" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M${A[0].toFixed(1)} ${A[1].toFixed(1)} L${T[0].toFixed(1)} ${T[1].toFixed(1)} L${B[0].toFixed(1)} ${B[1].toFixed(1)}" stroke="#fffdf4" stroke-width="1.4" stroke-opacity=".45"/><path d="${seamD}" stroke="#fffdf4" stroke-width="2.6" transform="translate(1.2 0)"/><path d="${seamD}" stroke="${INK}" stroke-width="1.5"/></g><g class="tapes">${tapes}</g></svg></div></div>`;
+  t.dataset.f0=Math.round(yb+2); t.dataset.h=H;
   if(hidden) t.style.visibility="hidden";
   reel.appendChild(t);
   const set=(sel,s)=>t.querySelectorAll(sel).forEach(e=>e.style.transform=FOLD(+e.dataset.a,s));
@@ -1151,9 +1152,16 @@ function startRip(t){ if(t.isConnected) t.dataset.rip="1"; }
 /* he hits the line: it cracks, and the top of the panel below tears and folds open */
 function openTear(t){
   t.dataset.rip="1"; t.style.visibility=""; t.classList.add("open","cracked");
-  t.querySelectorAll(".ff").forEach((e,k)=>{const a=+e.dataset.a; const an=e.animate([{transform:FOLD(a,1)},{transform:FOLD(a,0)}],{duration:110,delay:k*30,easing:"cubic-bezier(.5,0,1,1)",fill:"both"});
+  /* the tear runs from the line down to the point of the V: a window over the tear slides open from the top,
+     moved by the graphics chip alone (the outer box slides up, the inside slides back down by the same amount) */
+  const RVT=230, ez="cubic-bezier(.3,.55,.45,1)";
+  const rv=t.querySelector(".rv"), rvi=t.querySelector(".rvi"), d0=(+t.dataset.h+60)-(+t.dataset.f0);
+  rv.animate([{transform:`translateY(${-d0}px)`},{transform:"translateY(0)"}],{duration:RVT,easing:ez});
+  rvi.animate([{transform:`translateY(${d0}px)`},{transform:"translateY(0)"}],{duration:RVT,easing:ez});
+  /* the torn flaps peel back right behind the tear, uncovering the white page as they go */
+  t.querySelectorAll(".ff").forEach((e,k)=>{const a=+e.dataset.a; const an=e.animate([{transform:FOLD(a,1)},{transform:FOLD(a,0)}],{duration:250,delay:k*25,easing:"cubic-bezier(.35,.4,.4,1)",fill:"both"});
     an.finished.then(()=>{ e.style.display="none"; },()=>{});});   /* folded away: stop drawing it */
-  t.querySelectorAll(".bf").forEach((e,k)=>{const a=+e.dataset.a; e.animate([{transform:FOLD(a,0)},{transform:FOLD(a,1.14),offset:.6},{transform:FOLD(a,1)}],{duration:280,delay:95+k*30,easing:"cubic-bezier(.2,.8,.3,1)",fill:"both"});});
+  t.querySelectorAll(".bf").forEach((e,k)=>{const a=+e.dataset.a; e.animate([{transform:FOLD(a,0)},{transform:FOLD(a,1.1),offset:.65},{transform:FOLD(a,1)}],{duration:320,delay:70+k*30,easing:"cubic-bezier(.2,.8,.3,1)",fill:"both"});});
   t.querySelector(".crack").animate([{opacity:0},{opacity:1}],{duration:60});
 }
 /* While the camera moves, panels sliding into view stay still until it stops, so phones only move pictures instead of redrawing them */
@@ -1167,17 +1175,17 @@ function tapeUp(t){
   if(!t.isConnected||t.dataset.taped) return; t.dataset.taped="1";
   /* each back flap is set to its starting pose first, so nothing flashes while it waits its turn */
   const o={fill:"forwards"};
-  t.querySelectorAll(".bf").forEach((e,k)=>{const a=+e.dataset.a; e.getAnimations().forEach(x=>x.cancel()); e.style.transform=FOLD(a,1); e.animate([{transform:FOLD(a,1)},{transform:FOLD(a,0)}],{duration:120,delay:k*30,easing:"cubic-bezier(.5,0,1,1)",...o});});
+  t.querySelectorAll(".bf").forEach((e,k)=>{const a=+e.dataset.a; e.getAnimations().forEach(x=>x.cancel()); e.style.transform=FOLD(a,1); e.animate([{transform:FOLD(a,1)},{transform:FOLD(a,0)}],{duration:170,delay:k*45,easing:"cubic-bezier(.5,0,1,1)",...o});});
   /* the torn flaps, carrying the panel's own picture, swing back down over the white page and settle */
   /* While it waits its turn a flap sits in place almost invisible (opacity .01), so the phone draws it once at full size instead of redrawing it as it grows */
   const closing=[...t.querySelectorAll(".ff")].map((e,k)=>{const a=+e.dataset.a; e.getAnimations().forEach(x=>x.cancel()); e.style.transform=FOLD(a,1); e.style.opacity=".01"; e.style.display="";
-    return e.animate([{transform:FOLD(a,0),opacity:1},{transform:FOLD(a,1),opacity:1}],{duration:180,delay:95+k*35,easing:"cubic-bezier(.25,.75,.35,1)",...o}).finished.then(()=>{e.style.opacity="";});});
+    return e.animate([{transform:FOLD(a,0),opacity:1},{transform:FOLD(a,1),opacity:1}],{duration:320,delay:90+k*60,easing:"cubic-bezier(.45,.1,.35,1)",...o}).finished.then(()=>{e.style.opacity="";});});
   /* the white page underneath only goes once both flaps are fully down */
   Promise.all(closing).then(()=>{ t.classList.remove("open"); t.querySelectorAll(".bf").forEach(e=>e.style.display="none"); },()=>{});
-  t.querySelector(".seam").animate([{opacity:0},{opacity:1}],{duration:90,delay:300,...o});
+  t.querySelector(".seam").animate([{opacity:0},{opacity:1}],{duration:90,delay:480,...o});
   t.querySelectorAll(".tp").forEach((f,k)=>{
-    f.animate([{transform:"scale(0,1)"},{transform:"scale(1.04,1.2)",offset:.72},{transform:"scale(1,1)"}],{duration:170,delay:320+k*75,easing:"cubic-bezier(.2,.8,.3,1)",...o});
-    setTimeout(()=>SND.tape(k),320+k*75);
+    f.animate([{transform:"scale(0,1)"},{transform:"scale(1.04,1.2)",offset:.72},{transform:"scale(1,1)"}],{duration:170,delay:500+k*75,easing:"cubic-bezier(.2,.8,.3,1)",...o});
+    setTimeout(()=>SND.tape(k),500+k*75);
   });
 }
 /* comic impact: a jagged inked starburst that cracks apart into flying splinters, drawn as three quick stepped frames */
