@@ -88,20 +88,32 @@ button{cursor:pointer}
 .pb.e-g{background:linear-gradient(115deg,#ffd400,#ff7ac6,#7fe0ff,#b9ff9e,#ffd400);background-size:300% 300%;animation:foil 3.5s linear infinite}
 .pb.pop{animation:pbpop .5s cubic-bezier(.2,1.6,.4,1)}
 .pb.e-g.pop{animation:pbpop .5s cubic-bezier(.2,1.6,.4,1),foil 3.5s linear infinite}
-/* Finished boxes (and the help table swatches) wear the end screen's tier colors, printed like a comic:
-   a flat color with halftone dots that thicken toward the bottom corner, the way old printers shaded a panel. */
+/* Finished boxes (and the help table swatches) wear the end screen's tier colors, each printed with its own comic texture:
+   Ben-Day dots, pen hatching one way, bold stripes the other, speed lines, a sunburst, and holo foil. */
 :is(.pb.done,.sw-pn):is(.e-a,.e-t,.e-b,.e-c,.e-d,.e-g){position:relative;isolation:isolate;overflow:hidden;background:var(--pt)}
-:is(.pb.done,.sw-pn):is(.e-a,.e-t,.e-b,.e-c,.e-d,.e-g)::before{
-  content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;
-  background:radial-gradient(circle,var(--pd) 1.25px,transparent 1.75px) 0 0/5px 5px,radial-gradient(circle,var(--pd) 1.25px,transparent 1.75px) 2.5px 2.5px/5px 5px;
-  -webkit-mask-image:linear-gradient(140deg,transparent 18%,rgba(0,0,0,.55) 50%,#000 88%);mask-image:linear-gradient(140deg,transparent 18%,rgba(0,0,0,.55) 50%,#000 88%)
+:is(.pb.done,.sw-pn):is(.e-a,.e-t,.e-b,.e-c,.e-d,.e-g)::before{content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none}
+:is(.pb,.sw-pn).e-a{--pt:#f4f5fa}
+:is(.pb,.sw-pn).e-t{--pt:#3ddc84}
+:is(.pb,.sw-pn).e-b{--pt:#4c95ff}
+:is(.pb,.sw-pn).e-c{--pt:#b866ff}
+:is(.pb,.sw-pn).e-d{--pt:#ff8a1c}
+:is(.pb,.sw-pn).e-g{--pt:linear-gradient(115deg,#ffd400,#ff7ac6,#7fe0ff,#b9ff9e,#ffd400)}
+/* Mainstream: plain newsprint Ben-Day dots */
+:is(.pb.done,.sw-pn).e-a::before{background:radial-gradient(circle,#a3aac2 1.5px,transparent 2px) 0 0/6px 6px,radial-gradient(circle,#a3aac2 1.5px,transparent 2px) 3px 3px/6px 6px}
+/* Canon: fine pen hatching leaning right */
+:is(.pb.done,.sw-pn).e-t::before{background:repeating-linear-gradient(135deg,#0d7a42 0 1.3px,transparent 1.3px 4.5px)}
+/* D-Lister: bold stripes leaning left */
+:is(.pb.done,.sw-pn).e-b::before{background:repeating-linear-gradient(45deg,#1a4cb4 0 3px,transparent 3px 8px)}
+/* Mint Condition: speed lines streaking in from the left */
+:is(.pb.done,.sw-pn).e-c::before{
+  background:linear-gradient(#6a1fb5,#6a1fb5) 0 18%/70% 1.5px no-repeat,linear-gradient(#6a1fb5,#6a1fb5) 0 34%/95% 2.5px no-repeat,
+    linear-gradient(#6a1fb5,#6a1fb5) 0 52%/55% 1.5px no-repeat,linear-gradient(#6a1fb5,#6a1fb5) 0 68%/88% 2.5px no-repeat,linear-gradient(#6a1fb5,#6a1fb5) 0 85%/62% 1.5px no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,#000 30%,transparent);mask-image:linear-gradient(90deg,#000 30%,transparent)
 }
-:is(.pb,.sw-pn).e-a{--pt:#f4f5fa;--pd:#a9afc5}
-:is(.pb,.sw-pn).e-t{--pt:#3ddc84;--pd:#0f8a4b}
-:is(.pb,.sw-pn).e-b{--pt:#4c95ff;--pd:#1a4fb8}
-:is(.pb,.sw-pn).e-c{--pt:#b866ff;--pd:#6d22b8}
-:is(.pb,.sw-pn).e-d{--pt:#ff8a1c;--pd:#b44a00}
-:is(.pb,.sw-pn).e-g{--pt:linear-gradient(115deg,#ffd400,#ff7ac6,#7fe0ff,#b9ff9e,#ffd400);--pd:rgba(255,255,255,.9)}
+/* First Issue: a sunburst of rays from the bottom corner */
+:is(.pb.done,.sw-pn).e-d::before{background:repeating-conic-gradient(from -2deg at 0% 100%,#b84700 0deg 5deg,transparent 5deg 11deg)}
+/* 1 in Kryptillion: holo foil with a white shine */
+:is(.pb.done,.sw-pn).e-g::before{background:repeating-linear-gradient(115deg,transparent 0 7px,rgba(255,255,255,.85) 7px 9px,transparent 9px 11px,rgba(255,255,255,.6) 11px 12px,transparent 12px 20px)}
 :is(.pb.done,.sw-pn).e-g{background-size:300% 300%;animation:foil 3.5s linear infinite}
 .pb.done.e-g.pop{animation:pbpop .5s cubic-bezier(.2,1.6,.4,1),foil 3.5s linear infinite}
 @keyframes pbpop{0%{transform:scale(.6)}100%{transform:scale(1)}}
