@@ -35,3 +35,7 @@ A weekly scheduled task writes the coming week's issues. To do it by hand:
 ## Credits
 
 Fan-made and unofficial. Not affiliated with Marvel, DC, Image Comics, Skybound, Dynamite, Amazon or Krillion, which inspired the format. Answer lists are compiled from Wikipedia's character lists and articles.
+
+## Copyright
+
+© 2026 Kryptillion. All rights reserved. The code and original art in this repository may not be copied, modified or redistributed without permission.
